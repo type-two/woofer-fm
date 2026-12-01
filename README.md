@@ -117,4 +117,4 @@ The guide with pictures is `apps/dog/docs/guide.html`.
 
 Made by Monster Robot Soft. Apache-2.0 (`LICENSE`): use it, change it, share it, and keep `NOTICE` with it, which
 says who made it first. It is built on [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal and
-felucca-bsp by Leo Kuroshita (`base/`, MPL-2.0). This repository is made from FM-3000 (`760165a`), where the work is done.
+felucca-bsp by Leo Kuroshita (`base/`, MPL-2.0). This repository is made from FM-3000 (`e38b61c`), where the work is done.
