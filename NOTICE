@@ -1,0 +1,17 @@
+FM-3000: firmwares for the M-VAVE FM-1
+Copyright 2026 Monster Robot Soft (monsterrobotsoft)
+
+POCKET CATULATOR, WOOFER, PARROT and the other firmwares in apps/ were first made by
+Monster Robot Soft. If you share them, or anything made from them, keep this file with it
+and say where it came from.
+
+Licensed under the Apache License, Version 2.0 (LICENSE). Under its section 4(d), a
+changed or redistributed version must carry the notices above.
+
+Not ours, and under their own licences:
+- base/ : fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita (Hügelton Instruments)
+  and contributors, MPL-2.0. See base/LICENSE, base/LICENSING.md, base/NOTICE, base/CREDITS.md.
+- lib/dx7/ : from Dexed / music-synthesizer-for-android (Google Inc. and contributors),
+  Apache-2.0. See lib/dx7/LICENSE and lib/dx7/NOTICE.
+
+M-VAVE and FM-1 are trademarks of their owners. Nothing here is affiliated with M-VAVE.

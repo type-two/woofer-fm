@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual · WOOFER</title>
+<meta name="description" content="The manual for WOOFER, a firmware for the M-VAVE FM-1.">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<header class="site"><a class="home" href="../">WOOFER</a><nav><a href="../emu/">Emulator</a><a href="../install/">Install</a><a href="../manual/" aria-current="page">Manual</a><a href="https://github.com/type-two/woofer-fm">Source</a></nav></header>
+<main id="content" tabindex="-1"><h1>Manual</h1>
+<p class="lede">WOOFER turns the M-VAVE FM-1 into a bass player, and the bass player is a dog. It sings one low note at a time, it walks a path of steps that you lay out for it, and every control is something from its world: a lead, treats, a tail, a ball, a bowl and a bone.</p>
+<div class="figs"><figure class="shot"><img src="img/walk.png" alt="The walk screen. Look for the dog on the first pillar at the left, the white mark under it, and PACE 124 at the top right." loading="lazy"><figcaption>The walk screen. Look for the dog on the first pillar at the left, the white mark under it, and PACE 124 at the top right.</figcaption></figure></div>
+<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2>
+<ol><li><a href="#s1">Which control does what</a></li><li><a href="#s2">Your first walk</a></li><li><a href="#s3">The WALK screen</a></li><li><a href="#s4">Teaching a walk</a></li><li><a href="#s5">The LEAD screen: howls</a></li><li><a href="#s6">The TREATS screen: barks</a></li><li><a href="#s7">The TAIL screen</a></li><li><a href="#s8">The FETCH screen</a></li><li><a href="#s9">The CHEW screen: bowl, bone, jaw and bite</a></li><li><a href="#s10">The MOOD screen: growl, whine, pant</a></li><li><a href="#s11">The KENNEL screen and the four breeds</a></li><li><a href="#s12">Walks, saving and what survives switching off</a></li><li><a href="#s13">MIDI</a></li><li><a href="#s14">For people who want the synth words</a></li><li><a href="#s15">What to know</a></li></ol>
+</nav>
+<hr>
+<h2 id="s1"><span class="num">1</span>Which control does what</h2>
+<p>The names below are the ones printed on the FM-1. The words in capitals on the right are what the screen calls things.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Which control does what (On the FM-1, What it does for the dog)"><table><thead><tr><th>On the FM-1</th><th>What it does for the dog</th></tr></thead><tbody><tr><td>The 27 keys</td><td>Play the dog by hand. Press hard and it barks. Press one key while holding another and it howls from the first note to the second.</td></tr><tr><td><strong>PLAY</strong></td><td>WALKIES: the dog sets off from step 1. Press again for STAY.</td></tr><tr><td><strong>REC</strong></td><td>TEACH on or off. While it is on, the keys write the walk.</td></tr><tr><td><strong>SAVE</strong></td><td>Keeps everything. It lights when there is something new to keep.</td></tr><tr><td><strong>HOME</strong></td><td>The WALK screen.</td></tr><tr><td><strong>SEL</strong></td><td>The howl button. On the WALK screen a tap makes the step howl; holding it opens LEAD. On any other screen it opens LEAD at once.</td></tr><tr><td><strong>ARP</strong></td><td>The bark button. On the WALK screen a tap makes the step a bark; holding it opens TREATS. On any other screen it opens TREATS at once.</td></tr><tr><td><strong>SEQ</strong></td><td>SIT: the dog rests on this step. On any other screen it takes you back to WALK.</td></tr><tr><td><strong>LFO</strong></td><td>The TAIL screen.</td></tr><tr><td><strong>ENV</strong></td><td>The FETCH screen.</td></tr><tr><td><strong>EDIT</strong></td><td>The CHEW screen.</td></tr><tr><td><strong>FX</strong></td><td>The MOOD screen.</td></tr><tr><td><strong>GLO</strong></td><td>The KENNEL screen.</td></tr><tr><td><strong>OCT-</strong>, <strong>OCT+</strong></td><td>Move the keys down or up an octave.</td></tr><tr><td><strong>SELECT</strong> knob</td><td>On the WALK screen, moves your hand from step to step.</td></tr><tr><td><strong>ALGO</strong> knob</td><td>Turns through all eight screens in order.</td></tr><tr><td><strong>PRESET</strong> knob</td><td>Chooses one of the eight walks.</td></tr><tr><td><strong>K1</strong> to <strong>K4</strong> knobs</td><td>Whatever the bottom of the screen says. Each screen names its own knobs there.</td></tr><tr><td><strong>MASTER</strong></td><td>The volume.</td></tr></tbody></table></div>
+<p>The button for the screen you are on stays lit. PLAY is lit while the dog walks, and REC while you teach.</p>
+<h2 id="s2"><span class="num">2</span>Your first walk</h2>
+<p>You need nothing but the FM-1. Walk 1 already has a bass line in it.</p>
+<ol><li>Switch on. You are on the WALK screen, as in the picture at the top.</li><li>Press <strong>PLAY</strong>. The top of the screen says WALKIES and the dog sets off.</li></ol>
+<div class="figs"><figure class="shot"><img src="img/walkies.png" alt="PLAY has just been pressed. Look for WALKIES at the top and the dog already on step 3, where it sits for a moment." loading="lazy"><figcaption>PLAY has just been pressed. Look for WALKIES at the top and the dog already on step 3, where it sits for a moment.</figcaption></figure></div>
+<ol><li>Listen. That is your bass line. The dog stands on whichever step is sounding and opens its mouth for each note.</li><li>Turn <strong>K1</strong> to change the PACE. Left is a stroll, right is a dog that has seen a squirrel.</li><li>Turn <strong>PRESET</strong> one click to the right. The dog finishes this round, then starts walk 2.</li><li>Press <strong>PLAY</strong> again. The screen says STAY, and it does.</li></ol>
+<div class="figs"><figure class="shot"><img src="img/stay.png" alt="PLAY pressed a second time. Look for STAY at the top; the dog is back at the start." loading="lazy"><figcaption>PLAY pressed a second time. Look for STAY at the top; the dog is back at the start.</figcaption></figure></div>
+<p>Now play the keys. The dog sings whatever you press. Then go on to section 4 and teach it a walk of your own.</p>
+<h2 id="s3"><span class="num">3</span>The WALK screen</h2>
+<div class="figs"><figure class="shot"><img src="img/walk.png" alt="The WALK screen with nothing playing. Look at the pillars: each one is a step, and its height is its note." loading="lazy"><figcaption>The WALK screen with nothing playing. Look at the pillars: each one is a step, and its height is its note.</figcaption></figure></div>
+<p>This is home. <strong>HOME</strong> always brings you back here.</p>
+<p>The path runs left to right, sixteen steps at a time. Each step is a pillar of earth, and a higher pillar is a higher note. Darker pillars mark every fourth step, so you can count beats. The white mark under a pillar is your hand: the step you are working on. The line under the picture tells you about that step, and the knobs are named below it.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: The WALK screen (Knob, Name on screen, What it does)"><table><thead><tr><th>Knob</th><th>Name on screen</th><th>What it does</th></tr></thead><tbody><tr><td>SELECT</td><td>(your hand)</td><td>Moves your hand along the walk. It goes round at the ends.</td></tr><tr><td>K1</td><td>PACE</td><td>How fast the dog walks, 40 to 240. Four steps make one beat.</td></tr><tr><td>K2</td><td>NOTE</td><td>Moves the step under your hand up or down a note at a time.</td></tr><tr><td>K3</td><td>STEPS</td><td>How long the walk is, 1 to 64.</td></tr><tr><td>K4</td><td>SKIP</td><td>Makes every second step late, so the dog skips along, 0 to 16.</td></tr><tr><td>PRESET</td><td>(the walk's number)</td><td>Another walk, 1 to 8.</td></tr></tbody></table></div>
+<p>There are three kinds of special step.</p>
+<div class="figs"><figure class="shot"><img src="img/walk-step-howl.png" alt="Your hand on step 5. Look for the yellow rope from this pillar up to the next, and HOWL in the line below." loading="lazy"><figcaption>Your hand on step 5. Look for the yellow rope from this pillar up to the next, and HOWL in the line below.</figcaption></figure></div>
+<p>A <strong>howl</strong>. A yellow rope joins this pillar to the next. The dog holds this note and slides into the next one without taking a breath. Tap <strong>SEL</strong> to put a howl on the step under your hand, and tap it again to take it off. SEL lights when your hand is on a howl.</p>
+<div class="figs"><figure class="shot"><img src="img/walk-step-bark.png" alt="Your hand on step 9. Look for the red top with a bone on it, and BARK in the line below." loading="lazy"><figcaption>Your hand on step 9. Look for the red top with a bone on it, and BARK in the line below.</figcaption></figure></div>
+<p>A <strong>bark</strong>. The pillar has a red top with a bone on it. That note is hit harder. Tap <strong>ARP</strong> to make the step a bark, and again to calm it down. ARP lights when your hand is on a bark.</p>
+<div class="figs"><figure class="shot"><img src="img/walk-step-sit.png" alt="Your hand on step 10. Look for the dog sitting on a flat stone in the water, and SIT in the line below." loading="lazy"><figcaption>Your hand on step 10. Look for the dog sitting on a flat stone in the water, and SIT in the line below.</figcaption></figure></div>
+<p>A <strong>sit</strong>. No pillar, only a flat stone in the water, and the dog sits on it. Nothing sounds on this step. Press <strong>SEQ</strong> to make the dog sit on the step under your hand; your hand then moves to the next step. To put a note back, turn <strong>K2</strong>. SEQ lights when your hand is on a sit.</p>
+<div class="figs"><figure class="shot"><img src="img/mark-howl.png" alt="SEL has just been tapped on step 1 of walk 3. Look for HOWL ON at the top and the new yellow rope." loading="lazy"><figcaption>SEL has just been tapped on step 1 of walk 3. Look for HOWL ON at the top and the new yellow rope.</figcaption></figure></div>
+<p>The top of the screen answers each tap for a moment: HOWL ON, HOWL OFF, BARK ON, BARK OFF, SIT.</p>
+<h3 id="while-the-dog-walks">While the dog walks</h3>
+<div class="figs"><figure class="shot"><img src="img/walking-bark.png" alt="The dog landing on a bark step while walking. Look at its open mouth, and the red-topped pillar under it." loading="lazy"><figcaption>The dog landing on a bark step while walking. Look at its open mouth, and the red-topped pillar under it.</figcaption></figure></div>
+<p>The dog stands on the step that is sounding, with a white line on top of the pillar. It opens its mouth wide for a bark and throws its head back for a howl. Your hand stays where you left it, so you can change steps while the dog is out walking.</p>
+<div class="figs"><figure class="shot"><img src="img/walking-next-walk.png" alt="Walk 2 chosen while walk 1 is still playing. Look for the small &gt;2 after WALK 1, and the dot beside PACE that shows the dog is walking." loading="lazy"><figcaption>Walk 2 chosen while walk 1 is still playing. Look for the small &gt;2 after WALK 1, and the dot beside PACE that shows the dog is walking.</figcaption></figure></div>
+<p>Turn <strong>PRESET</strong> while the dog walks and the new walk waits its turn. The top shows <code>WALK 1 &gt;2</code> until the dog reaches the end of the round, then walk 2 begins on the beat. Press PLAY to stop and the waiting walk is forgotten.</p>
+<h3 id="long-walks">Long walks</h3>
+<div class="figs"><figure class="shot"><img src="img/walk-long.png" alt="A walk of 40 steps. Look at the three small marks at the top left: the white one is the stretch you are looking at." loading="lazy"><figcaption>A walk of 40 steps. Look at the three small marks at the top left: the white one is the stretch you are looking at.</figcaption></figure></div>
+<p>Turn <strong>K3</strong> past 16 and the walk is longer than the screen. You see sixteen steps at a time. The small marks at the top left count the stretches, and the white one is the stretch on screen. The picture follows your hand, or the dog once it has been walking for a couple of seconds without you touching SELECT.</p>
+<h2 id="s4"><span class="num">4</span>Teaching a walk</h2>
+<p>Pick an empty walk first. Turn <strong>PRESET</strong> to walk 3.</p>
+<div class="figs"><figure class="shot"><img src="img/teach-empty-walk.png" alt="Walk 3 before anything is taught. Look at the row of flat stones: every step is a sit." loading="lazy"><figcaption>Walk 3 before anything is taught. Look at the row of flat stones: every step is a sit.</figcaption></figure></div>
+<p>An untaught walk is sixteen stones in the water and a dog with nothing to do.</p>
+<div class="figs"><figure class="shot"><img src="img/teach-on.png" alt="REC has just been pressed. Look for TEACH ON at the top." loading="lazy"><figcaption>REC has just been pressed. Look for TEACH ON at the top.</figcaption></figure></div>
+<p>Press <strong>REC</strong>. The top says TEACH ON, and after that the word TEACH stays in red beside the walk's number. From now on the keys write the walk.</p>
+<div class="figs"><figure class="shot"><img src="img/teach-first-note.png" alt="One key pressed. Look for the new pillar on step 1 and the white mark, which has moved on to step 2." loading="lazy"><figcaption>One key pressed. Look for the new pillar on step 1 and the white mark, which has moved on to step 2.</figcaption></figure></div>
+<p><strong>Press a key.</strong> Its note becomes a pillar on the step under your hand, and your hand moves to the next step. Keep pressing keys and the path builds itself from left to right.</p>
+<div class="figs"><figure class="shot"><img src="img/teach-bark.png" alt="A key pressed while ARP was held. Look for the red top and the bone on the second pillar." loading="lazy"><figcaption>A key pressed while ARP was held. Look for the red top and the bone on the second pillar.</figcaption></figure></div>
+<p><strong>For a bark</strong>, hold <strong>ARP</strong> while you press the key.</p>
+<div class="figs"><figure class="shot"><img src="img/teach-howl.png" alt="A key pressed while SEL was held, then one more key. Look for the yellow rope from the third pillar up to the fourth." loading="lazy"><figcaption>A key pressed while SEL was held, then one more key. Look for the yellow rope from the third pillar up to the fourth.</figcaption></figure></div>
+<p><strong>For a howl</strong>, hold <strong>SEL</strong> while you press the key. That step will slide into whatever you press next.</p>
+<div class="figs"><figure class="shot"><img src="img/teach-sit.png" alt="SEQ has just been pressed. Look for SIT at the top, and the gap left after the fourth pillar." loading="lazy"><figcaption>SEQ has just been pressed. Look for SIT at the top, and the gap left after the fourth pillar.</figcaption></figure></div>
+<p><strong>For a rest</strong>, press <strong>SEQ</strong>. The dog will sit there.</p>
+<div class="figs"><figure class="shot"><img src="img/teach-done.png" alt="The finished walk with TEACH switched off. Look at the whole shape: a bark, a howl, two sits and a way back down." loading="lazy"><figcaption>The finished walk with TEACH switched off. Look at the whole shape: a bark, a howl, two sits and a way back down.</figcaption></figure></div>
+<p>Press <strong>REC</strong> again when you are done. The word TEACH goes away and the keys only play again. Press PLAY and hear what you taught.</p>
+<h3 id="teaching-on-the-move">Teaching on the move</h3>
+<p>You can also teach while the dog walks. Press <strong>REC</strong>, press <strong>PLAY</strong>, and play along. Each key lands on the step nearest to the moment you pressed it. A key pressed hard becomes a bark. A key pressed while the one before is still held makes the earlier step howl into the new one. Mistakes are fine: play the step again and it is replaced.</p>
+<h2 id="s5"><span class="num">5</span>The LEAD screen: howls</h2>
+<p>Hold <strong>SEL</strong> on the WALK screen, or press it anywhere else.</p>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/lead-short.png" alt="LEAD at 0. Look how short and tight the red lead is, with the dog close to the post." loading="lazy"><figcaption>LEAD at 0. Look how short and tight the red lead is, with the dog close to the post.</figcaption></figure><figure class="shot"><img src="img/lead-long.png" alt="LEAD at 16. Look at the long lead hanging down, and how far the dog has wandered." loading="lazy"><figcaption>LEAD at 16. Look at the long lead hanging down, and how far the dog has wandered.</figcaption></figure></div>
+<p>&lt;/div&gt;</p>
+<p><strong>K1</strong> is the LEAD, 0 to 16. It sets how long a howl takes to get from one note to the next. On a short lead the dog snaps to the new note. On a long lead it takes its time and you hear the whole slide.</p>
+<div class="figs"><figure class="shot"><img src="img/lead-howl.png" alt="A howl on a long lead. Look at the dog&#x27;s head thrown back and its mouth open." loading="lazy"><figcaption>A howl on a long lead. Look at the dog's head thrown back and its mouth open.</figcaption></figure></div>
+<p>This is what a howl looks like. You get one from any step with a yellow rope, or by pressing a key while you hold another.</p>
+<h2 id="s6"><span class="num">6</span>The TREATS screen: barks</h2>
+<p>Hold <strong>ARP</strong> on the WALK screen, or press it anywhere else.</p>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/treats-none.png" alt="No treats. Look at the empty shelf: eight dashes where the bones would be." loading="lazy"><figcaption>No treats. Look at the empty shelf: eight dashes where the bones would be.</figcaption></figure><figure class="shot"><img src="img/treats-few.png" alt="Two treats. Look for two bones at the top left of the shelf." loading="lazy"><figcaption>Two treats. Look for two bones at the top left of the shelf.</figcaption></figure><figure class="shot"><img src="img/treats-many.png" alt="Eight treats. Look at the full shelf." loading="lazy"><figcaption>Eight treats. Look at the full shelf.</figcaption></figure></div>
+<p>&lt;/div&gt;</p>
+<p><strong>K1</strong> is the number of TREATS, 0 to 8. Treats are what a bark is worth. With all eight, a bark is much louder and brighter than the notes around it and drops on to its note from above. With a few, it only stands out a little. With none, the dog sees no reason to bother, and a bark step sounds like any other.</p>
+<div class="figs"><figure class="shot"><img src="img/treats-bark.png" alt="A bark with eight treats. Look at the open mouth." loading="lazy"><figcaption>A bark with eight treats. Look at the open mouth.</figcaption></figure></div>
+<h2 id="s7"><span class="num">7</span>The TAIL screen</h2>
+<p>Press <strong>LFO</strong>.</p>
+<div class="figs"><figure class="shot"><img src="img/tail-still.png" alt="WAG WIDTH at 0. Look at the tail: it is not going anywhere." loading="lazy"><figcaption>WAG WIDTH at 0. Look at the tail: it is not going anywhere.</figcaption></figure></div>
+<p>The tail puts a wobble in the voice. <strong>K1</strong> is WAG SPEED and <strong>K2</strong> is WAG WIDTH, both 0 to 16. With the width at 0 there is no wobble at all, whatever the speed, and that is how the dog arrives.</p>
+<div class="figs"><figure class="shot"><img src="img/tail-slow.png" alt="A slow, narrow wag: speed 2, width 4. Look for the single white line at the top left." loading="lazy"><figcaption>A slow, narrow wag: speed 2, width 4. Look for the single white line at the top left.</figcaption></figure></div>
+<p>A slow, narrow wag makes the voice open and close gently, once every couple of seconds.</p>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/tail-fast.png" alt="A fast, wide wag: speed 14, width 16. Look at the four white lines and where the tail is." loading="lazy"><figcaption>A fast, wide wag: speed 14, width 16. Look at the four white lines and where the tail is.</figcaption></figure><figure class="shot"><img src="img/tail-fast-2.png" alt="The same wag a moment later. Look at the tail: it has swung right over." loading="lazy"><figcaption>The same wag a moment later. Look at the tail: it has swung right over.</figcaption></figure></div>
+<p>&lt;/div&gt;</p>
+<p>A fast, wide wag makes it gabble. The white lines at the top left count how fast the wag is, and the tail on screen swings as far and as fast as you set it. The wag keeps its own time; it does not follow the PACE.</p>
+<h2 id="s8"><span class="num">8</span>The FETCH screen</h2>
+<p>Press <strong>ENV</strong>.</p>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/fetch-near.png" alt="THROW at 2. Look how close the flag is: the ball barely leaves the dog&#x27;s nose." loading="lazy"><figcaption>THROW at 2. Look how close the flag is: the ball barely leaves the dog's nose.</figcaption></figure><figure class="shot"><img src="img/fetch-far.png" alt="THROW at 16. Look at the high arc and the flag at the far edge." loading="lazy"><figcaption>THROW at 16. Look at the high arc and the flag at the far edge.</figcaption></figure></div>
+<p>&lt;/div&gt;</p>
+<p><strong>K1</strong> is the THROW, 0 to 16. It sets how long each note rings. A short throw gives short, dry notes with a gap after each one. A long throw gives notes that last nearly the whole step and ring on a little after. The flag is where the ball lands.</p>
+<h2 id="s9"><span class="num">9</span>The CHEW screen: bowl, bone, jaw and bite</h2>
+<p>Press <strong>EDIT</strong>.</p>
+<div class="figs"><figure class="shot"><img src="img/chew.png" alt="The CHEW screen as the dog arrives: FOOD 10, JAW 12, BITE 9. Look for the bowl, the bone, and the white arrow under them." loading="lazy"><figcaption>The CHEW screen as the dog arrives: FOOD 10, JAW 12, BITE 9. Look for the bowl, the bone, and the white arrow under them.</figcaption></figure></div>
+<p>Three knobs shape the tone.</p>
+<ul><li><strong>K1 FOOD</strong> runs from BOWL to BONE. The white arrow under the bowl and the bone shows where it is set. The bowl is soft food: a round, hollow tone. The bone is hard: thinner, with more buzz.</li><li><strong>K2 JAW</strong> is how far the mouth is open, 0 to 32. Nearly shut is dark and muffled. Wide open is bright.</li><li><strong>K3 BITE</strong> is how hard each note snaps, 0 to 16. More bite gives the dog more teeth on screen, and gives each note a sharper, more ringing start.</li></ul>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/chew-bowl-shut.png" alt="FOOD at BOWL, JAW 3, BITE 1. Look at the nearly closed mouth with one small tooth, and the arrow under the bowl." loading="lazy"><figcaption>FOOD at BOWL, JAW 3, BITE 1. Look at the nearly closed mouth with one small tooth, and the arrow under the bowl.</figcaption></figure><figure class="shot"><img src="img/chew-bone-wide.png" alt="FOOD at BONE, JAW 32, BITE 16. Look at the wide mouth full of teeth, and the arrow under the bone." loading="lazy"><figcaption>FOOD at BONE, JAW 32, BITE 16. Look at the wide mouth full of teeth, and the arrow under the bone.</figcaption></figure></div>
+<p>&lt;/div&gt;</p>
+<p>The first is the gentlest the dog gets. The second is the dog you cross the road to avoid.</p>
+<h2 id="s10"><span class="num">10</span>The MOOD screen: growl, whine, pant</h2>
+<p>Press <strong>FX</strong>.</p>
+<div class="figs"><figure class="shot"><img src="img/mood-calm.png" alt="A calm dog: all three moods at 0. Look at the flat lines and the tiny dots at the right." loading="lazy"><figcaption>A calm dog: all three moods at 0. Look at the flat lines and the tiny dots at the right.</figcaption></figure></div>
+<p>Three moods, each 0 to 16, each drawn at the right of the screen. The dog arrives calm.</p>
+<div class="figs"><figure class="shot"><img src="img/mood-growl.png" alt="GROWL at 14. Look for the jagged black line, the frown and the bared teeth." loading="lazy"><figcaption>GROWL at 14. Look for the jagged black line, the frown and the bared teeth.</figcaption></figure></div>
+<p><strong>K1 GROWL</strong> roughens the note from underneath. A little is gravel. A lot is a warning. From 6 up, the dog frowns.</p>
+<div class="figs"><figure class="shot"><img src="img/mood-whine.png" alt="WHINE at 14. Look for the white wave in the middle at the right." loading="lazy"><figcaption>WHINE at 14. Look for the white wave in the middle at the right.</figcaption></figure></div>
+<p><strong>K2 WHINE</strong> adds a thin, high voice over the note, the sound of a dog who would like to go out now, please.</p>
+<div class="figs"><figure class="shot"><img src="img/mood-pant.png" alt="PANT at 14. Look for the white puffs of breath and the tongue hanging out." loading="lazy"><figcaption>PANT at 14. Look for the white puffs of breath and the tongue hanging out.</figcaption></figure></div>
+<p><strong>K3 PANT</strong> adds breath. While the dog walks it breathes once a step, out and in by turns, even on steps where it sits, so it works like a soft rhythm under the line. Standing still, it pants only while a note sounds.</p>
+<div class="figs"><figure class="shot"><img src="img/mood-all.png" alt="All three at once: GROWL 10, WHINE 8, PANT 14. Look at all three drawings and the dog doing everything." loading="lazy"><figcaption>All three at once: GROWL 10, WHINE 8, PANT 14. Look at all three drawings and the dog doing everything.</figcaption></figure></div>
+<p>They mix. This dog has had a long day.</p>
+<h2 id="s11"><span class="num">11</span>The KENNEL screen and the four breeds</h2>
+<p>Press <strong>GLO</strong>.</p>
+<div class="figs"><figure class="shot"><img src="img/kennel-hound.png" alt="The kennel with the hound. Look for the name on the kennel, and the eight paw prints along the grass." loading="lazy"><figcaption>The kennel with the hound. Look for the name on the kennel, and the eight paw prints along the grass.</figcaption></figure></div>
+<p><strong>K1</strong> is the BREED. It changes the size of the voice, and the dog on every screen. The dog arrives as a HOUND.</p>
+<p>The eight paw prints are your eight walks. The white one is the walk you are on. Pale ones have notes in them. Dark ones are still empty.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: The KENNEL screen and the four breeds (Breed, The voice)"><table><thead><tr><th>Breed</th><th>The voice</th></tr></thead><tbody><tr><td>TERRIER</td><td>Small and yappy. Thin and bright, with hardly any chest. Its barks are quick and jump a long way.</td></tr><tr><td>COLLIE</td><td>Medium. A clear voice with some body.</td></tr><tr><td>HOUND</td><td>Large. Full and low. The one to start with for a bass line.</td></tr><tr><td>MASTIFF</td><td>Very large. The darkest and heaviest, and its barks are slow and deep.</td></tr></tbody></table></div>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/kennel-terrier.png" alt="The terrier. Look how small it is beside the kennel, with its ears up." loading="lazy"><figcaption>The terrier. Look how small it is beside the kennel, with its ears up.</figcaption></figure><figure class="shot"><img src="img/kennel-collie.png" alt="The collie. Look for the black coat and the white tail." loading="lazy"><figcaption>The collie. Look for the black coat and the white tail.</figcaption></figure><figure class="shot"><img src="img/kennel-hound.png" alt="The hound. Look for the long ears." loading="lazy"><figcaption>The hound. Look for the long ears.</figcaption></figure><figure class="shot"><img src="img/kennel-mastiff.png" alt="The mastiff. Look at the size of that head." loading="lazy"><figcaption>The mastiff. Look at the size of that head.</figcaption></figure></div>
+<p>&lt;/div&gt;</p>
+<p>Every breed sings the same notes. A terrier does not play higher than a mastiff; it only sounds smaller.</p>
+<h2 id="s12"><span class="num">12</span>Walks, saving and what survives switching off</h2>
+<p>There are eight walks. <strong>PRESET</strong> chooses between them, and each has its own colour of sky. Walks 1 and 2 arrive with a line in them and the other six are empty. The lead, treats, tail, throw, chew, mood and breed are not part of a walk: they belong to the dog, and stay as they are when you change walks.</p>
+<div class="figs"><figure class="shot"><img src="img/saved.png" alt="SAVE has just been pressed. Look for GOOD DOG SAVED at the top." loading="lazy"><figcaption>SAVE has just been pressed. Look for GOOD DOG SAVED at the top.</figcaption></figure></div>
+<p><strong>SAVE</strong> lights as soon as you change anything. Press it and the top says GOOD DOG SAVED. If it ever says SAVE FAILED, nothing was kept and SAVE stays lit; press it again.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Walks, saving and what survives switching off (Kept by SAVE, Not kept)"><table><thead><tr><th>Kept by SAVE</th><th>Not kept</th></tr></thead><tbody><tr><td>All eight walks: every note, howl, bark and sit, and each walk's length</td><td>Anything you changed after the last SAVE</td></tr><tr><td>Every knob on LEAD, TREATS, TAIL, FETCH, CHEW, MOOD and KENNEL</td><td>Whether TEACH was on (it is always off when you switch on)</td></tr><tr><td>PACE and SKIP</td><td>Which screen you were on, and where your hand was</td></tr><tr><td>The octave of the keys, and which walk is chosen</td><td>Whether the dog was walking</td></tr></tbody></table></div>
+<p>Switching off without pressing SAVE loses what you changed since the last SAVE. The sound stops for a moment while SAVE writes, so save between tunes.</p>
+<h2 id="s13"><span class="num">13</span>MIDI</h2>
+<p>Over USB the FM-1 shows up as <code>FM-3000 Woofer</code>. The TRS jack takes MIDI in as well. The FM-1 has no MIDI out jack.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: MIDI (Coming in (any channel), What the dog does)"><table><thead><tr><th>Coming in (any channel)</th><th>What the dog does</th></tr></thead><tbody><tr><td>A note</td><td>Sings it. One note at a time; the newest wins.</td></tr><tr><td>A note at velocity 112 or more</td><td>Barks it.</td></tr><tr><td>A note while another is held</td><td>Howls from the held note to the new one.</td></tr><tr><td>The newest note let go while an older one is still held</td><td>Howls back to the older one.</td></tr><tr><td>Pitch bend</td><td>Bends two semitones each way.</td></tr><tr><td>Clock with Start, Continue and Stop</td><td>The walk follows it, six clocks to a step. PACE turns white and shows the clock's pace. If the clock stops for half a second, the dog carries on at its own pace.</td></tr><tr><td>Controllers 120 to 127</td><td>Lets go of every note.</td></tr></tbody></table></div>
+<div class="table" tabindex="0" role="region" aria-label="Table: MIDI (Going out (channel 1), When)"><table><thead><tr><th>Going out (channel 1)</th><th>When</th></tr></thead><tbody><tr><td>The keys you play</td><td>As you play them, with how hard you pressed.</td></tr><tr><td>Each step of the walk</td><td>As the dog reaches it: velocity 100, or 127 for a bark.</td></tr><tr><td>A howl</td><td>As two notes that overlap, so another synth set to slide on joined notes slides too.</td></tr></tbody></table></div>
+<h2 id="s14"><span class="num">14</span>For people who want the synth words</h2>
+<p>Everything above is true and none of it says "filter". This section does.</p>
+<p>WOOFER is a one-voice bass synth with a step sequencer in the acid tradition. The voice is one pulse oscillator, three band-pass formant filters beside the dry signal, a four-pole resonant low-pass filter, an amplifier and a soft clipper, with a sine wave at the note's pitch added after the filter.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: For people who want the synth words (Dog word, Synth word, and what it really does)"><table><thead><tr><th>Dog word</th><th>Synth word, and what it really does</th></tr></thead><tbody><tr><td>A walk</td><td>A pattern, 1 to 64 steps of a sixteenth note each.</td></tr><tr><td>PACE</td><td>Tempo in beats a minute.</td></tr><tr><td>SKIP</td><td>Swing. At 16 the first step of each pair is a third longer and the second a third shorter.</td></tr><tr><td>A sit</td><td>A rest.</td></tr><tr><td>A howl</td><td>Slide. The step's note is held to the next step, and the next note is reached by a pitch glide with no new attack. The filter and the formants open as the glide starts and settle below their resting place as it arrives.</td></tr><tr><td>LEAD</td><td>Slide time. The glide's time constant runs from 8 ms at 0 to 0.72 s at 16. At 5, where it arrives, it is 33 ms.</td></tr><tr><td>A bark</td><td>Accent. The note is up to 1.9 times as loud, the filter opens further (2.4 octaves at 8 treats, more with BITE), noise is mixed into the oscillator, and the pitch starts above the note and falls on to it.</td></tr><tr><td>TREATS</td><td>Accent amount. It scales all four parts of the bark.</td></tr><tr><td>WAG SPEED</td><td>Filter LFO rate: a sine from 0.25 Hz at 0 to 12 Hz at 16, free-running.</td></tr><tr><td>WAG WIDTH</td><td>Filter LFO depth: up to 1.5 octaves each way, with a little movement of the formants.</td></tr><tr><td>THROW</td><td>Note length. It sets the part of a step a note is held for (30 % to 95 %), how fast a held note dies away (70 ms to 4.5 s), how long it rings after release (8 ms to 0.12 s) and how fast the filter envelope closes (80 ms to 0.9 s).</td></tr><tr><td>FOOD</td><td>Pulse width. BOWL is a square wave (50 %). BONE is a narrow pulse (9 %).</td></tr><tr><td>JAW</td><td>Filter cutoff, 110 Hz at 0 to 4.3 kHz at 32 for the hound. It also raises the first two formants.</td></tr><tr><td>BITE</td><td>Resonance and envelope amount together: feedback from none to just short of self-oscillation, and an envelope depth of 0.4 to 4.6 octaves.</td></tr><tr><td>GROWL</td><td>A second oscillator 0.1 to 0.55 semitones flat, plus amplitude modulation at 24 to 42 Hz with a random length to each cycle.</td></tr><tr><td>WHINE</td><td>A sine two to four octaves above the note, whichever lands between 450 and 900 Hz, with 6.5 Hz vibrato. It starts 2.5 semitones sharp and settles in about a tenth of a second.</td></tr><tr><td>PANT</td><td>Band-passed noise bursts, one a step while the pattern runs, a brighter and a darker one by turns. Stopped, a pair comes 5.3 times a second while a note sounds.</td></tr><tr><td>BREED</td><td>Formant frequencies for a vocal tract of 11.7, 15, 20.6 or 26 cm; a scale on the cutoff (1.49, 1.25, 1, 0.85); the level of the sine under the voice; and how far and fast an accent's pitch falls (14 semitones in 18 ms for the terrier, 6 in 65 ms for the mastiff, at 8 treats).</td></tr><tr><td>TEACH</td><td>Record: step entry when stopped, live recording when running.</td></tr><tr><td>Pressing a key hard</td><td>Velocity 112 or more.</td></tr><tr><td>The keys</td><td>The lowest key is F. As the dog arrives, that is F1; OCT- and OCT+ move it between F0 and F4. Notes are kept between C0 and C7.</td></tr></tbody></table></div>
+<h2 id="s15"><span class="num">15</span>What to know</h2>
+<ul><li><strong>WOOFER has never run on a real FM-1.</strong> It has been built for the chip, run in a simulator on a Mac, and run in an emulator of the chip, where it starts and plays on both kinds of flash chip an FM-1 can have.</li><li><strong>Nobody has heard it yet.</strong> The sound has only been measured from recordings the simulator made: the tempo, the pitch of each note, that a howl really glides, that a bark really is louder and brighter, and that the low notes have real weight. Those all check out. Whether it sounds good, or like a dog, is not known.</li><li><strong>How hard you must press a key for a bark is a guess.</strong> It has not been tried on real keys.</li><li><strong>Following an outside clock</strong> has been checked only in the simulator. A step can start a few thousandths of a second after its clock.</li><li><strong>How smoothly the dog moves on the real screen</strong> is not known. It is drawn twenty times a second in the simulator.</li><li><strong>WOOFER is a working name.</strong></li></ul>
+<p>If it misbehaves, hold <strong>OCT-</strong> while switching on. That starts the updater alone, so another firmware can be installed.</p>
+</main>
+</div>
+</body>
+</html>
