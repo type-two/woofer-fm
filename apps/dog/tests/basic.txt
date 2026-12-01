@@ -1,0 +1,297 @@
+# WOOFER in the Mac simulator: ./build.sh dog host   (from the repository's top)
+# The screens and their knobs, teaching a walk step by step, walking it, and what is kept across a restart.
+wait 600
+expect page 0
+expect walk 0
+expect len 16
+expect pace 124
+expect playing 0
+expect octave -2
+expect breed 2
+# walk 1 is there from the start: A1 barked, then A1
+expect note_0 33
+expect bark_0 1
+expect note_2 -1
+expect howl_4 1
+listen
+wait 100
+said WOOFER. WALK 1. STEP 1. PACE 124. NOTE A1. STEPS 16. SKIP 0
+# --- each control's screen, by its button, and its knobs
+tap LFO
+wait 30
+expect page 3
+said TAIL
+spin K1 3
+spin K2 5
+wait 30
+expect wag_speed 7
+expect wag_width 5
+said WAG WIDTH 5
+tap ENV
+wait 30
+expect page 4
+spin K1 -3
+wait 30
+expect fetch 4
+said THROW 4
+spin K1 -30
+wait 30
+expect fetch 0
+spin K1 40
+wait 30
+expect fetch 16
+tap EDIT
+wait 30
+expect page 5
+spin K1 -10
+wait 30
+expect food 0
+said FOOD BOWL
+spin K1 16
+wait 30
+said FOOD BONE
+spin K2 4
+spin K3 -2
+wait 30
+expect jaw 16
+expect bite 7
+tap FX
+wait 30
+expect page 6
+spin K1 4
+spin K2 3
+spin K3 2
+wait 30
+expect growl 4
+expect whine 3
+expect pant 2
+said PANT 2
+tap GLO
+wait 30
+expect page 7
+spin K1 1
+wait 30
+expect breed 3
+said BREED MASTIFF
+spin K1 -3
+wait 30
+expect breed 0
+said BREED TERRIER
+# SEL and ARP away from the walk open the lead and the treats
+tap SEL
+wait 30
+expect page 1
+spin K1 4
+wait 30
+expect lead 9
+said LEAD 9
+tap ARP
+wait 30
+expect page 2
+spin K1 3
+wait 30
+expect treats 8
+spin K1 3
+wait 30
+expect treats 8
+said TREATS 8
+# ALGO walks through the screens in order and round the end
+tap HOME
+wait 30
+expect page 0
+spin ALGO 1
+wait 30
+expect page 1
+spin ALGO -2
+wait 30
+expect page 7
+spin ALGO 1
+wait 30
+expect page 0
+# held on the walk, SEL opens the lead without marking the step
+press SEL
+wait 700
+release SEL
+wait 30
+expect page 1
+expect howl_0 0
+tap HOME
+wait 30
+# --- the hand on the walk: SELECT moves it, SEL marks a howl, ARP a bark, SEQ makes the dog sit
+spin SELECT 1
+wait 30
+expect cur 1
+expect howl_1 0
+tap SEL
+wait 30
+expect howl_1 1
+said HOWL ON
+tap SEL
+wait 30
+expect howl_1 0
+tap ARP
+wait 30
+expect bark_1 1
+said BARK ON
+spin K2 2
+wait 30
+expect note_1 35
+said NOTE B1
+tap SEQ
+wait 30
+expect note_1 -1
+expect cur 2
+said SIT
+# a step that sits gets its note back from the knob: the note entered last
+spin K2 1
+wait 30
+expect note_2 35
+spin SELECT -3
+wait 30
+expect cur 15
+# the walk's length
+spin K3 -8
+wait 30
+expect len 8
+expect cur 7
+spin K3 100
+wait 30
+expect len 64
+spin K3 -48
+wait 30
+expect len 16
+spin K4 5
+wait 30
+expect skip 5
+spin K4 -5
+# a key plays without teaching while TEACH is off (key 4 is A1 two octaves down)
+out
+tapkey 4
+wait 60
+expect_out USB 90 21 64
+expect_out USB 80 21 00
+expect note_7 33
+expect dirty 1
+# the octave
+tap OCT+
+wait 30
+expect octave -1
+tap OCT-
+wait 30
+expect octave -2
+# --- walking: PLAY starts at step 1 and stops; the notes go out as MIDI
+spin K1 -4
+wait 30
+expect pace 120
+out
+press PLAY
+wait 30
+expect playing 1
+expect pos 0
+expect voice 33
+release PLAY
+wait 550
+expect pos >2
+expect pos <6
+expect_out USB 90 21 7F
+wait 1700
+expect pos >1
+expect pos <5
+expect fired >16
+tap PLAY
+wait 60
+expect playing 0
+expect voice -1
+# a walk chosen while walking is taken when the round ends
+tap PLAY
+wait 300
+spin PRESET 1
+wait 100
+expect walk 0
+wait 2000
+expect walk 1
+expect note_0 28
+tap PLAY
+wait 60
+spin PRESET -1
+wait 30
+expect walk 0
+# --- kept: SAVE writes the settings and the walks; a restart brings them back
+expect store_writes 0
+tap SAVE
+wait 60
+said GOOD DOG SAVED
+expect dirty 0
+expect store_writes 2
+reboot
+wait 600
+expect breed 0
+expect lead 9
+expect treats 8
+expect wag_speed 7
+expect wag_width 5
+expect fetch 16
+expect food 16
+expect jaw 16
+expect bite 7
+expect growl 4
+expect whine 3
+expect pant 2
+expect pace 120
+expect walk 0
+expect note_1 -1
+expect bark_1 0
+expect note_2 35
+expect howl_4 1
+expect bark_8 1
+expect len 16
+expect dirty 0
+expect cur 0
+expect page 0
+# every one of the eight walks is kept: teach walk 8 a note, save, restart
+spin PRESET 7
+wait 30
+expect walk 7
+expect note_0 -1
+tap REC
+wait 30
+expect armed 1
+said TEACH ON
+tapkey 7
+wait 60
+expect note_0 36
+expect cur 1
+tap SAVE
+wait 60
+reboot
+wait 600
+expect walk 7
+expect note_0 36
+expect armed 0
+spin PRESET -7
+wait 30
+expect note_0 33
+# a save that fails says so and stays unsaved
+spin K1 1
+flash_fail 1
+tap SAVE
+wait 60
+said SAVE FAILED
+expect dirty 1
+flash_fail 0
+tap SAVE
+wait 60
+expect dirty 0
+# a walk chosen while walking is forgotten when the dog is told to stay
+tap PLAY
+wait 200
+spin PRESET 1
+wait 30
+tap PLAY
+wait 60
+expect playing 0
+tap PLAY
+wait 2400
+expect walk 0
+expect playing 1
+tap PLAY

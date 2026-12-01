@@ -1,0 +1,100 @@
+# MIDI in plays the dog like any one-voice synth; a clock is followed; TEACH records what is played while walking.
+master 4096
+wait 600
+# a note, and its release
+midi 90 24 50
+wait 40
+expect voice 36
+expect barks 0
+midi 80 24 00
+wait 40
+expect voice -1
+# a hard note is a bark (velocity 112 and up)
+midi 90 24 6F
+wait 40
+expect barks 0
+midi 80 24 00
+midi 90 24 70
+wait 40
+expect barks 1
+midi 80 24 00
+wait 40
+# a note over a held note is howled to; letting it go howls back to the one still held
+midi 90 24 50
+wait 40
+expect howls 0
+midi 90 2B 50
+wait 40
+expect howls 1
+expect voice 43
+midi 80 2B 00
+wait 40
+expect howls 2
+expect voice 36
+midi 80 24 00
+wait 40
+expect voice -1
+# the bend wheel: two semitones each way
+midi 90 24 50
+wait 200
+expect bend_cents 0
+midi E0 7F 7F
+wait 60
+expect bend_cents >195
+expect bend_cents <201
+midi E0 00 00
+wait 60
+expect bend_cents -200
+midi E0 00 40
+wait 60
+expect bend_cents 0
+midi 80 24 00
+wait 300
+# --- a clock: Start, then six clocks to a step. 120 beats a minute is a clock every 20.8 ms
+expect ext 0
+midi FA 00 00
+wait 20
+expect playing 1
+clock 24 21
+wait 30
+expect ext 1
+expect pos 3
+clock 24 21
+wait 10
+expect pos 7
+expect ext_pace >114
+expect ext_pace <124
+# the clock stops arriving: after half a second the dog walks on at its own pace
+wait 700
+expect ext 0
+expect playing 1
+midi FC 00 00
+wait 30
+expect playing 0
+# --- TEACH while walking: what is played lands on the step nearest to it
+spin PRESET 4
+wait 30
+expect walk 4
+expect note_0 -1
+spin K1 -64
+tap REC
+wait 30
+tap PLAY
+wait 230
+# 310 ms after PLAY went down: step 2 has been sounding for 60 ms (a step is 250 ms), so the note goes there
+tapkey 7 90
+wait 780
+expect note_1 36
+expect bark_1 0
+expect note_2 -1
+# 180 ms into step 5 is nearer step 6; hit hard, it is a bark
+tapkey 9 125
+wait 300
+expect note_5 38
+expect bark_5 1
+expect note_4 -1
+tap PLAY
+tap REC
+wait 30
+expect armed 0
+expect dirty 1

@@ -1,0 +1,6 @@
+third_party/
+apps/*/build/
+apps/*/web/
+.DS_Store
+firmware.json
+/build/

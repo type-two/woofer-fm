@@ -1,0 +1,198 @@
+# The guide's pictures (docs/img): ./build.sh dog host, then from the repository's top
+#   apps/dog/build/host/fm3000dog_host apps/dog/tests/screens.txt apps/dog/docs/img
+# One picture for every screen, every main setting at a telling value, and every main action caught as it happens.
+# build.sh leaves this script out of the checks. Each block puts back what it changed.
+master 4096
+wait 1500
+# --- the walk screen: walk 1 as it ships, the hand on a note, a howl, a bark and a sit
+shot walk.png
+spin SELECT 4
+wait 1400
+shot walk-step-howl.png
+spin SELECT 4
+wait 1400
+shot walk-step-bark.png
+spin SELECT 1
+wait 1400
+shot walk-step-sit.png
+spin SELECT -9
+# --- teaching walk 3, which is empty: TEACH on, a note, a barked note, a howl into the next note, a sit
+spin PRESET 2
+wait 1400
+shot teach-empty-walk.png
+tap REC
+wait 200
+shot teach-on.png
+wait 1300
+tapkey 4
+wait 300
+shot teach-first-note.png
+press ARP
+wait 30
+tapkey 7
+release ARP
+wait 300
+shot teach-bark.png
+press SEL
+wait 30
+tapkey 11
+release SEL
+wait 60
+tapkey 16
+wait 300
+shot teach-howl.png
+tap SEQ
+wait 200
+shot teach-sit.png
+wait 1300
+tapkey 9
+tap SEQ
+tapkey 4
+tapkey 2
+wait 1400
+tap REC
+wait 1400
+shot teach-done.png
+# marking a step by hand, with TEACH off: SEL makes step 1 howl
+spin SELECT -9
+tap SEL
+wait 200
+shot mark-howl.png
+tap SEL
+wait 1400
+# a long walk: 40 steps show sixteen at a time, with three marks at the top left for the three stretches
+spin K3 24
+wait 1400
+shot walk-long.png
+spin K3 -24
+# saving
+tap SAVE
+wait 200
+shot saved.png
+wait 1300
+# --- walking: PLAY, the dog on the step that sounds, a bark as it lands, the next walk waiting
+spin PRESET -2
+wait 1400
+tap PLAY
+wait 200
+shot walkies.png
+wait 730
+shot walking-bark.png
+wait 1000
+spin PRESET 1
+wait 1400
+shot walking-next-walk.png
+tap PLAY
+wait 200
+shot stay.png
+wait 1300
+# --- LEAD: short, long, and a howl on a long lead (a note played over a held note)
+spin ALGO 1
+spin K1 -5
+wait 1400
+shot lead-short.png
+spin K1 16
+wait 1400
+shot lead-long.png
+midi 90 21 50
+wait 300
+midi 90 2D 50
+wait 110
+shot lead-howl.png
+midi 80 2D 00
+midi 80 21 00
+spin K1 -11
+# --- TREATS: none, a few, all eight, and a bark
+spin ALGO 1
+spin K1 -5
+wait 1400
+shot treats-none.png
+spin K1 2
+wait 1400
+shot treats-few.png
+spin K1 6
+wait 1400
+shot treats-many.png
+midi 90 21 7F
+wait 70
+shot treats-bark.png
+midi 80 21 00
+spin K1 -3
+# --- TAIL: still, slow and narrow, fast and wide
+tap LFO
+wait 1400
+shot tail-still.png
+spin K1 -2
+spin K2 4
+wait 1400
+shot tail-slow.png
+spin K1 12
+spin K2 12
+wait 1400
+shot tail-fast.png
+wait 60
+shot tail-fast-2.png
+spin K1 -10
+spin K2 -16
+# --- FETCH: a short throw and a long one
+tap ENV
+spin K1 -5
+wait 1900
+shot fetch-near.png
+spin K1 14
+wait 1900
+shot fetch-far.png
+spin K1 -9
+# --- CHEW: the bowl with the jaw nearly shut, the bone with the jaw wide and all its teeth
+tap EDIT
+wait 1400
+shot chew.png
+spin K1 -10
+spin K2 -9
+spin K3 -8
+wait 1400
+shot chew-bowl-shut.png
+spin K1 16
+spin K2 29
+spin K3 15
+wait 1400
+shot chew-bone-wide.png
+spin K1 -6
+spin K2 -20
+spin K3 -7
+# --- MOOD: calm, then each mood alone, then all three
+tap FX
+wait 1400
+shot mood-calm.png
+spin K1 14
+wait 1400
+shot mood-growl.png
+spin K1 -14
+spin K2 14
+wait 1400
+shot mood-whine.png
+spin K2 -14
+spin K3 14
+wait 1400
+shot mood-pant.png
+spin K1 10
+spin K2 8
+wait 1400
+shot mood-all.png
+spin K1 -10
+spin K2 -8
+spin K3 -14
+# --- KENNEL: the four breeds
+tap GLO
+wait 1400
+shot kennel-hound.png
+spin K1 -2
+wait 1400
+shot kennel-terrier.png
+spin K1 1
+wait 1400
+shot kennel-collie.png
+spin K1 2
+wait 1400
+shot kennel-mastiff.png
+spin K1 -1

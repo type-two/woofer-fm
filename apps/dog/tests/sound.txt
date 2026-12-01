@@ -1,0 +1,105 @@
+# A walk taught step by step, then played into a WAV that tools/measure.py measures (docs/MEASURED.md).
+# Walk 3 is empty. Sixteen steps: E1, sit, E1 barked, sit, A1 howling into E2, sit, sit, A1, sit, G2, sit, C2, sit,
+# G1, sit. At pace 60 a step is 250 ms; THROW 16 holds each note for 95 % of it; LEAD 8 gives the howl a time constant of 76 ms.
+master 4096
+wait 600
+spin PRESET 2
+wait 30
+expect walk 2
+expect note_0 -1
+tap OCT-
+wait 30
+expect octave -3
+tap REC
+wait 30
+expect armed 1
+tapkey 11
+wait 60
+expect note_0 28
+expect cur 1
+tap SEQ
+wait 30
+expect cur 2
+press ARP
+wait 30
+tapkey 11
+wait 60
+release ARP
+wait 30
+expect note_2 28
+expect bark_2 1
+expect bark_0 0
+tap SEQ
+wait 30
+press SEL
+wait 30
+tapkey 16
+wait 60
+release SEL
+wait 30
+expect note_4 33
+expect howl_4 1
+tapkey 23
+wait 60
+expect note_5 40
+expect howl_5 0
+tap SEQ
+tap SEQ
+tapkey 16
+wait 60
+tap SEQ
+tapkey 26
+wait 60
+tap SEQ
+tapkey 19
+wait 60
+tap SEQ
+tapkey 14
+wait 60
+tap SEQ
+wait 60
+expect cur 0
+expect note_8 33
+expect note_10 43
+expect note_12 36
+expect note_14 31
+expect note_15 -1
+expect page 0
+tap REC
+wait 30
+expect armed 0
+# the sound for the measurement
+spin K1 -64
+wait 30
+expect pace 60
+tap ENV
+spin K1 9
+wait 30
+expect fetch 16
+press SEL
+wait 700
+release SEL
+wait 30
+spin K1 3
+wait 30
+expect page 1
+expect lead 8
+tap HOME
+wait 800
+out
+peakreset
+wav measure.wav
+tap PLAY
+wait 3900
+tap PLAY
+wait 500
+wavstop
+expect playing 0
+expect peak_db_max -1
+expect peak_db_min -40
+# the walk went out as notes too: E1, the barked E1 harder, and the howl as two notes that overlap
+expect_out USB 90 1C 64
+expect_out USB 90 1C 7F
+expect_out USB 90 21 64
+expect_out USB 90 28 64
+expect_out USB 80 28 00

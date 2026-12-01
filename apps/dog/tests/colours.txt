@@ -1,0 +1,109 @@
+# The breeds and the three moods as WAVs for tools/measure.py, played over MIDI in (A1 is note 33, hex 21).
+master 4096
+wait 600
+tap EDIT
+spin K2 14
+spin K3 -9
+wait 30
+expect jaw 26
+expect bite 0
+tap ENV
+spin K1 9
+tap GLO
+wait 30
+expect page 7
+spin K1 -2
+wait 30
+expect breed 0
+wav breed_terrier.wav
+midi 90 21 50
+wait 700
+wavstop
+midi 80 21 00
+wait 400
+spin K1 1
+wait 30
+expect breed 1
+wav breed_collie.wav
+midi 90 21 50
+wait 700
+wavstop
+midi 80 21 00
+wait 400
+spin K1 1
+wav breed_hound.wav
+midi 90 21 50
+wait 700
+wavstop
+midi 80 21 00
+wait 400
+spin K1 1
+wait 30
+expect breed 3
+wav breed_mastiff.wav
+midi 90 21 50
+wait 700
+wavstop
+midi 80 21 00
+wait 400
+spin K1 -1
+tap FX
+wait 30
+expect page 6
+wav growl_0.wav
+midi 90 21 50
+wait 900
+wavstop
+midi 80 21 00
+wait 400
+spin K1 12
+wait 30
+expect growl 12
+wav growl_12.wav
+midi 90 21 50
+wait 900
+wavstop
+midi 80 21 00
+wait 400
+spin K1 -12
+wav whine_0.wav
+midi 90 21 50
+wait 700
+wavstop
+midi 80 21 00
+wait 400
+spin K2 12
+wait 30
+expect whine 12
+wav whine_12.wav
+midi 90 21 50
+wait 700
+wavstop
+midi 80 21 00
+wait 400
+spin K2 -12
+# the pant: walk 4 is empty, so only the breath sounds. Pace 120: a step is 125 ms
+spin PRESET 3
+tap HOME
+spin K1 -4
+wait 30
+expect walk 3
+expect pace 120
+wait 1800
+wav pant_0.wav
+tap PLAY
+wait 2000
+tap PLAY
+wait 100
+wavstop
+tap FX
+spin K3 12
+wait 30
+expect pant 12
+wav pant_12.wav
+tap PLAY
+wait 2000
+tap PLAY
+wait 200
+wavstop
+expect playing 0

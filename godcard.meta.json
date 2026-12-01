@@ -1,0 +1,13 @@
+{
+  "godcard": 1,
+  "name": "woofer-fm",
+  "kind": "app",
+  "summary": "WOOFER (apps/dog): a firmware for the M-VAVE FM-1 pocket synth. A standalone copy of apps/dog from FM-3000, made by FM-3000's tools/export.sh",
+  "district": "studio-media",
+  "stack": ["c", "python"],
+  "runs": [],
+  "deploy": {"script": "build.sh"},
+  "uses": [],
+  "data": [],
+  "_about": "Firmware, not a service: nothing listens. Edit in FM-3000 and export again; do not edit here."
+}
