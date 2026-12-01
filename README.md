@@ -2,6 +2,7 @@
 
 > **Just want to use it? You don't need anything on this page.**
 > Go to **[https://type-two.github.io/woofer-fm/](https://type-two.github.io/woofer-fm/)**: play it in your browser, or plug in your FM-1 and press Install (Chrome or Edge).
+> We recommend having M-VAVE's firmware 016 on the FM-1 first: that is what this was tested over.
 > The same page puts M-VAVE's own firmware back whenever you like. Everything below is for people who want the code.
 
 A bass synth that is a dog. One voice, a walk of up to 64 steps that plays it, eight walks kept in the flash, and a
@@ -121,4 +122,4 @@ The guide with pictures is `apps/dog/docs/guide.html`.
 
 Made by Monster Robot Soft. Apache-2.0 (`LICENSE`): use it, change it, share it, and keep `NOTICE` with it, which
 says who made it first. It is built on [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal and
-felucca-bsp by Leo Kuroshita (`base/`, MPL-2.0). This repository is made from FM-3000 (`5a43d49`), where the work is done.
+felucca-bsp by Leo Kuroshita (`base/`, MPL-2.0). This repository is made from FM-3000 (`2eca93f`), where the work is done.
